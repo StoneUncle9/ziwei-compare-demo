@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cWdilgj7kf97uBJacJOLye9nBtPwcR2/kPEKvVWcKFo='; style-src 'sha256-4X/8R1Jddzcz1l4yayvOtcKODVia6XQIZY2TJy3XGEs='; img-src 'none'; connect-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="description" content="为什么出生时间差一分钟，命盘会不同？用三个虚构案例比较紫微斗数的时辰、经度与换日规则。无需输入生日，可离线体验。">
+<title>紫微排盘对照 · Zi Wei Compare 1.4</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#33272d;--wine:#6b3144;--paper:#fbf8f3;--line:#e4d9d4;--muted:#685b5f;--serif:Georgia,'Songti SC','Noto Serif CJK SC',serif;font:15px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper)}
+body{max-width:1070px;margin:auto;padding:0 28px}
+header,footer,.row,.stats,.stats div,.cards strong{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{flex-wrap:wrap;color:var(--muted);font-size:13px}
+header{padding:22px 0 18px;border-bottom:1px solid var(--line)}
+footer{padding:19px 0 26px;border-top:1px solid var(--line)}
+h1,p,figure{margin:0}
+h1,#brand,.cards em{font:600 clamp(26px,2.8vw,33px)/1.45 var(--serif)}
+#brand{color:var(--wine);font-size:24px}
+#intro,#privacy,#code,#basis,figcaption{color:var(--muted);font-size:13px}
+#intro{margin-top:4px}
+#code{font:600 14px/1.55 system-ui,sans-serif;color:var(--wine);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;display:block;margin:3px 0 11px}
+#bridge{margin-top:20px;padding:15px 17px;border:1px solid var(--line);border-left:3px solid #b78957;border-radius:5px 13px 13px 5px;background:#fffcf8;font-size:13px;color:var(--muted)}
+#tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#tools button{background:#eee4df;font-weight:610;color:var(--wine)}
+#tools button:last-child{background:#18394a;color:white}
+#result{margin-top:8px;line-height:1.45}
+#result:empty{margin:0}
+#bridge [hidden]{display:none}
+#basis{margin-top:12px}
+figcaption{margin-top:12px;text-align:center}
+button,select{font:inherit;color:inherit;cursor:pointer;min-width:0;min-height:44px;border-radius:9px;touch-action:manipulation}
+button{padding:5px 7px;background:none;border:0}
+select{background:var(--paper);color:var(--ink);border:1px solid #d5c4bf;padding:0 6px}
+button:focus-visible,select:focus-visible{outline:3px solid #b26929;outline-offset:2px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;gap:2px;background:#efe7df;border-radius:13px;margin-bottom:26px}
+nav button{font-weight:550;color:#614c50}
+nav button[aria-pressed=true]{color:var(--wine);background:white;box-shadow:0 1px 5px #64301c20;font-weight:650}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:5%;align-items:start;margin:32px 0}
+h1{margin:9px 0 4px}
+#context{font-size:14px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:21px 0 13px}
+.cards>div{background:#f1ebf1;border:1px solid #ded3db;border-radius:15px;padding:13px 15px}
+.cards>div+div{background:#f9eee6;border-color:#ecdbce}
+.cards strong{justify-content:flex-start;color:var(--wine);font-size:14px;line-height:1.25;min-height:26px}
+.cards b{background:var(--wine);color:white;border-radius:7px;padding:4px 8px;font-size:13px}
+.cards>div+div b{background:#97432b}
+.cards em{display:block;font-size:clamp(20px,2.3vw,27px);margin-top:6px}
+.cards.reverse em{font-size:clamp(17px,2vw,23px)}
+.cards.reverse strong{flex-wrap:wrap;gap:4px}
+#toggle{display:block;background:var(--wine);color:white;font-size:15px;font-weight:600;width:100%}
+#why{margin-top:18px;line-height:1.75}
+.stats{padding-top:17px;margin-top:19px;border-top:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--muted)}
+.stats b{font:600 21px/1.1 var(--serif);color:var(--wine)}
+.stats div{flex-wrap:wrap;gap:5px;justify-content:start}
+.stats div+div{border-left:1px solid var(--line);padding-left:12px}
+#total{font-size:26px}
+figure{min-width:0}
+#ring{display:grid;aspect-ratio:1;grid-template:repeat(4,minmax(0,1fr))/repeat(4,minmax(0,1fr));padding:8px;gap:4px;background:radial-gradient(circle at 48% 55%,#1c4554,#102d40 78%);box-shadow:0 9px 20px -17px #112e38cc;color:#fff;border-radius:19px;container-type:inline-size}
+.palace{display:grid;gap:1cqw;justify-content:center;align-content:center;min-height:0;padding:0;border:1px solid #c3dae926;background:#ffffff0a;font-family:var(--serif);font-size:clamp(13px,3.9cqw,19px)}
+.palace b{color:#edce97;font-size:clamp(12px,3.4cqw,17px);font-weight:500}
+.palace small{font:400 clamp(11px,2.8cqw,14px)/1.15 system-ui,sans-serif;color:#dae6ed}
+.palace[aria-pressed=true]{background:#754254;border-color:#f3cc8b}
+.palace:focus-visible{outline-color:#fef7b9;outline-offset:-3px}
+#center{grid-area:2/2/4/4;display:grid;gap:1.9cqw;align-content:center;justify-items:center}
+#house{color:#ffdfaa;font:600 clamp(18px,5.5cqw,28px)/1.1 var(--serif);letter-spacing:.07em}
+#center span{font:500 clamp(12px,3.4cqw,18px)/1.4 var(--serif)}
+#center span::first-letter{font-family:system-ui,sans-serif;color:#edce97}
+#center small{color:#d8e6e8;font-size:clamp(11px,3cqw,15px)}
+@media(hover:hover){
+  #toggle:hover{background:#51263b}
+  .palace:hover{border-color:#ffedc1}
+  nav button:hover{color:#9d3728}
+}
+@media(max-width:789px){
+  body{max-width:562px;padding:0 18px}
+  header{padding:16px 0 13px}
+  main{display:flex;flex-direction:column;gap:17px;margin:18px 0 22px}
+  main>*,section>*{min-width:0}
+  section,figure{width:100%}
+  #brand{font-size:21px}
+  header .row{gap:7px}
+  nav{margin-bottom:15px}
+  h1{font-size:25px;margin-top:6px}
+  .cards{margin:13px 0 10px}
+  .cards em{font-size:24px}
+  .cards.reverse em{font-size:21px}
+  .cards>div{padding:10px 12px}
+  #why{margin-top:12px}
+  .stats{margin-top:12px;padding-top:11px}
+  #ring{gap:3px;padding:6px}
+  #basis,figcaption{margin-top:8px}
+}
+@media(max-width:440px){
+  header{display:grid;grid-template-columns:1fr auto;gap:5px}
+  #intro{grid-area:2/1/3/3;margin-top:0}
+  .row{display:contents}
+  header .row>div{display:contents}
+  #brand{font-size:19px}
+  .stats div{flex-direction:column;align-items:start}
+  .stats b,#total{font-size:21px}
+  nav button{font-size:14px}
+  .cards.reverse em{font-size:19px}
+  #lang{width:98px}
+}
+@media(max-width:355px){
+  body{padding:0 11px}
+  h1{font-size:23px}
+  #ring{gap:2px;padding:5px}
+  .cards strong{font-size:13px;gap:5px}
+  nav button{font-size:13px;padding:5px 1px}
+  .cards>div{padding:9px}
+  .stats{gap:6px;font-size:12px}
+  .stats div+div{padding-left:8px}
+}
+#code{overflow-wrap:anywhere;user-select:all}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><div><strong id="brand">紫微排盘对照</strong><p id="intro"></p></div></div>
+  <select id="lang" aria-label="语言"><option value="zh">简体中文</option><option value="tw">繁體中文</option><option value="en">English</option><option value="ja">日本語</option></select>
+</header>
+<noscript>请使用支持 JavaScript 的浏览器。JavaScript is required for this demo.</noscript>
+<main>
+  <section>
+    <nav id="guide"><button></button><button></button><button></button></nav>
+    <h1 id="question"></h1>
+    <p id="context"></p>
+    <div id="pair" class="cards">
+      <div><strong><b>A</b><span id="aLabel"></span></strong><em id="aValue"></em></div>
+      <div><strong><b>B</b><span id="bLabel"></span></strong><em id="bValue"></em></div>
+    </div>
+    <button id="toggle"></button>
+    <div role="status">
+      <p id="why"></p>
+      <div class="stats">
+        <div><b id="total"></b><span id="totalLabel"></span></div>
+        <div><b id="branches"></b><span id="branchLabel"></span></div>
+        <div><b id="stars"></b><span id="starLabel"></span></div>
+      </div>
+    </div>
+    <p id="basis"></p>
+    <div id="bridge">
+      <p id="instructions"></p>
+      <div id="share">
+        <code id="code"></code>
+        <div id="tools"><button id="copy"></button><button id="save"></button></div>
+      </div>
+      <p id="result" role="status"></p>
+    </div>
+  </section>
+  <figure>
+    <div id="ring">
+      <div id="center" role="status">
+        <strong id="house"></strong><small id="gloss" hidden></small>
+        <span id="first"></span><span id="second"></span>
+      </div>
+    </div>
+    <figcaption id="inspect"></figcaption>
+  </figure>
+</main>
+<footer><div>1.4 · <span id="notice">仅供个人非商业学习。未经书面许可不得商用。</span></div><p id="privacy"></p></footer>
+<script>
+"use strict";
+(()=>{
+// Only these three precomputed fictional comparisons are available.
+// None of the parameters accepts personal text, chart values or markup.
+const records = [{"code":"Zi Wei 1.4 / moment / Z093 + Z094","context":"2000-02-29 · UTC+8","labels":[["00:59","子"],["01:00","丑"]],"count":12,"branches":12,"stars":12,"rows":[["命宫","寅","武曲 天相","丑","紫微 破军"],["兄弟","丑","天同 巨门","子","天机"],["夫妻","子","贪狼","亥",""],["子女","亥","太阴","戌","太阳"],["财帛","戌","廉贞 天府","酉","武曲 七杀"],["疾厄","酉","","申","天同 天梁"],["迁移","申","破军","未","天相"],["仆役","未","","午","巨门"],["官禄","午","紫微","巳","廉贞 贪狼"],["田宅","巳","天机","辰","太阴"],["福德","辰","七杀","卯","天府"],["父母","卯","太阳 天梁","寅",""]]},{"code":"Zi Wei 1.4 / region / Z111 + Z112","context":"2024-06-20 · 10:50 · UTC+8","labels":[["87.62° E","≈ 08:39 · 辰"],["121.47° E","≈ 10:54 · 巳"]],"count":12,"branches":12,"stars":12,"rows":[["命宫","寅","","丑","天梁"],["兄弟","丑","紫微 破军","子","廉贞 天相"],["夫妻","子","天机","亥","巨门"],["子女","亥","","戌","贪狼"],["财帛","戌","太阳","酉","太阴"],["疾厄","酉","武曲 七杀","申","紫微 天府"],["迁移","申","天同 天梁","未","天机"],["仆役","未","天相","午","破军"],["官禄","午","巨门","巳","太阳"],["田宅","巳","廉贞 贪狼","辰","武曲"],["福德","辰","太阴","卯","天同"],["父母","卯","天府","寅","七杀"]]},{"code":"Zi Wei 1.4 / rule / Z001","context":"2000-12-31 · 23:30 · UTC+8","labels":[["00:00","2000-12-31"],["23:00","2001-01-01"]],"count":12,"branches":0,"stars":12,"rows":[["命宫","丑","天机","丑",""],["兄弟","子","破军","子","七杀"],["夫妻","亥","太阳","亥","天梁"],["子女","戌","武曲","戌","紫微 天相"],["财帛","酉","天同","酉","天机 巨门"],["疾厄","申","七杀","申","贪狼"],["迁移","未","天梁","未","太阳 太阴"],["仆役","午","廉贞 天相","午","武曲 天府"],["官禄","巳","巨门","巳","天同"],["田宅","辰","贪狼","辰","破军"],["福德","卯","太阴","卯",""],["父母","寅","紫微 天府","寅","廉贞"]]}];
+const wording = {"zh":{"brand":"紫微排盘对照","locale":"语言","notice":"仅供个人非商业学习。未经书面许可不得商用。","about":"三组虚构案例 · 无需填写个人资料","guide":"选择一组对照","names":["差一分钟","换个经度","晚子换日"],"questions":["差一分钟，命宫怎么变了？","同一刻，为什么分属两个时辰？","夜里 11 点半，按哪天排盘？"],"explain":["这两盘都按零点换日。01:00 从子时进入丑时，命宫从寅移至丑，主星也随之变化。关键在于跨过了时辰交界。在这组规则下，00:58 和 00:59 的盘面就相同。","两地钟表都显示 10:50。按经度估算真太阳时，西边还在辰时，东边已经到了巳时。","同是子时，分别按零点和 23 点换日，排盘日便相差一天。命宫仍在丑，主星分布却变了。"],"try":["把 B 调到 01:00","把 B 换到东经 121.47°","让 B 在 23 点换日"],"reset":"把 B 还原成 A","same":"现在 A、B 条件相同，十二宫的地支和主星都一致。再改一项看看。","total":"宫位有变化","branch":"地支变化","star":"主星变化","empty":"无主星","extra":"换日","inspect":"点选任一宫，在盘心对照 A 与 B 的地支和主星。","basis":"按宫名对齐，外圈显示 A 的地支。地支或主星任一不同计一宫。","privacy":"虚构女命示例，结果已预先计算。页面不上传或保存选择，在线版由 GitHub Pages 托管。","localeTag":"zh-Hans","fiction":"虚构练习","four":"宫位","replay":"在本页上方选择同名案例","save":"保存离线卡片","copyText":"复制案例名","copied":"已复制案例名","manual":"请手动选中并复制案例名。","restore":"恢复对照后可复制案例或保存卡片。","scope":"只含固定示例。卡片供个人学习，请勿转发文件。","onWeb":"复制案例链接","onlineHint":"已复制链接，打开即可复现这组对照。","onlineManual":"请选中上面的链接并复制。"},"tw":{"brand":"紫微排盤對照","locale":"語言","notice":"僅供個人非商業學習。未經書面許可不得商用。","about":"三組虛構案例 · 無需填寫個人資料","guide":"選擇一組對照","names":["差一分鐘","換個經度","晚子換日"],"questions":["差一分鐘，命宮怎麼變了？","同一刻，為什麼分屬兩個時辰？","夜裡 11 點半，按哪天排盤？"],"explain":["這兩盤都按零點換日。01:00 從子時進入丑時，命宮從寅移至丑，主星也隨之變化。關鍵在於跨過了時辰交界。依照這組規則，00:58 和 00:59 的盤面就相同。","兩地鐘錶都顯示 10:50。按經度估算真太陽時，西邊還在辰時，東邊已經到了巳時。","同是子時，分別按零點和 23 點換日，排盤日便相差一天。命宮仍在丑，主星分布卻變了。"],"try":["把 B 調到 01:00","把 B 換到東經 121.47°","讓 B 在 23 點換日"],"reset":"把 B 還原成 A","same":"現在 A、B 條件相同，十二宮的地支和主星都一致。再改一項看看。","total":"宮位有變化","branch":"地支變化","star":"主星變化","empty":"無主星","extra":"換日","inspect":"點選任一宮，在盤心對照 A 與 B 的地支和主星。","basis":"按宮名對齊，外圈顯示 A 的地支。地支或主星任一不同計一宮。","privacy":"虛構女命範例，結果已預先計算。頁面不上傳或儲存選擇，線上版由 GitHub Pages 託管。","localeTag":"zh-Hant","fiction":"虛構練習","four":"宮位","replay":"在本頁上方選擇同名案例","save":"儲存離線卡片","copyText":"複製案例名稱","copied":"已複製案例名稱","manual":"請手動選取並複製案例名稱。","restore":"恢復對照後可複製案例或儲存卡片。","scope":"只含固定範例。卡片供個人學習，請勿轉傳檔案。","onWeb":"複製案例連結","onlineHint":"已複製連結，開啟即可重現這組對照。","onlineManual":"請選取上方的連結並複製。"},"en":{"brand":"Zi Wei Compare","locale":"Language","notice":"Personal study only. Commercial use requires written permission.","about":"Three fictional cases · No personal details needed","guide":"Select a comparison","names":["One minute","Longitude","Late Zi"],"questions":["What changes in one minute?","Same clock, different hours?","Which date applies at 23:30?"],"explain":["Both charts start the day at midnight. At 01:00, Zi gives way to Chou. The Life palace shifts from 寅 to 丑 and its main stars change. The time boundary matters. With these settings, 00:58 and 00:59 give the same chart.","Both clocks read 10:50. Solar time depends on longitude. The western estimate is still in 辰 while the eastern one falls in 巳.","Both times fall in Zi. Starting the day at 23:00 moves the chart date forward one day. The Life palace stays in 丑, but the stars change."],"try":["Set B to 01:00","Move B to 121.47° E","Start day B at 23:00"],"reset":"Make B match A","same":"Both sides now match. All twelve palaces have the same branches and main stars. Change one setting to compare.","total":"palaces differ","branch":"Branch changes","star":"Star changes","empty":"No main star","extra":"Day starts","inspect":"Choose a palace to compare its branch and main stars in the center.","basis":"The ring uses the branches of A. Each palace counts once if its branch or main stars change.","privacy":"Precomputed fictional female charts. This page neither saves nor uploads choices. The online version uses GitHub Pages.","houses":["Life","Siblings","Partner","Children","Wealth","Health","Travel","Friends","Career","Property","Fortune","Parents"],"localeTag":"en","fiction":"Fictional case","four":"Palace","replay":"Choose the matching tab at the top of this page","save":"Save offline card","copyText":"Copy case name","copied":"Case name copied.","manual":"Select and copy the case name manually.","restore":"Compare again to copy this case or save a card.","scope":"Fixed examples only. Keep downloaded cards for personal study.","onWeb":"Copy case link","onlineHint":"Link copied. Open it to revisit this comparison.","onlineManual":"Select and copy the link above."},"ja":{"brand":"紫微斗数の比較","locale":"言語","notice":"個人の非営利学習用です。書面による許可のない商用利用は禁止です。","about":"架空の3例 · 個人情報の入力は不要です","guide":"比較する例を選ぶ","names":["1 分の差","経度の差","夜の子の刻"],"questions":["1 分違うと命宮はどう変わる？","同じ時刻でも時辰が違うのはなぜ？","夜 11 時半はどちらの日に入る？"],"explain":["どちらも午前 0 時に日付が変わります。01:00 に子の刻から丑の刻に移ると、命宮は寅から丑へ移り、主星も変わります。時辰の境目をまたぐためです。この条件では 00:58 と 00:59 は同じ命盤です。","両地点の時計は 10:50。経度から真太陽時を概算すると、西側はまだ辰の刻、東側はすでに巳の刻です。","どちらも子の刻ですが、日付の境目を 23 時にすると翌日の命盤になります。命宮は丑のままで、主星の配置が変わります。"],"try":["B を 01:00 にする","B を東経 121.47° にする","B の日付を 23 時に切り替える"],"reset":"B を A にそろえる","same":"A と B の条件をそろえると、十二宮の地支も主星も一致します。一つの条件を変えてみましょう。","total":"変化した宮","branch":"地支の変化","star":"主星の変化","empty":"主星なし","extra":"日替わり","inspect":"宮を選ぶと、中央で A と B の地支と主星を比べられます。","basis":"外周は A の地支です。同じ名前の宮で地支か主星のどちらかが違えば、1 宮と数えます。","privacy":"架空の女性の命盤を事前に計算しています。選択内容は送信・保存しません。オンライン版は GitHub Pages で配信しています。","localeTag":"ja","fiction":"架空の例","four":"宮","replay":"ページ上部から同名の例を選んでください","save":"カードを保存","copyText":"例の名前をコピー","copied":"例の名前をコピーしました。","manual":"例の名前を選択してコピーしてください。","restore":"比較に戻すとコピーやカードの保存ができます。","scope":"固定例のみです。カードは個人学習用です。再配布はご遠慮ください。","onWeb":"リンクをコピー","onlineHint":"リンクをコピーしました。同じ例を再現できます。","onlineManual":"上のリンクを選択してコピーしてください。"}};
+const cardCSS = "*{box-sizing:border-box}\n:root{color-scheme:light;--paper:#fffcf6;--navy:#143342;--wine:#713548;--gold:#f6d699;--ink:#362c2d;--sub:#6f5b5b;--serif:'Songti SC','Noto Serif CJK SC',Georgia,serif}\nbody{margin:0;padding:22px;background:#efeae3;color:var(--ink);font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}\nmain{margin:auto;max-width:555px;border-radius:20px;overflow:hidden;box-shadow:0 8px 30px #4b273212;background:var(--paper)}\nheader,section{color:white;background:var(--navy)}\nheader{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;color:var(--gold);font-size:14px;padding:18px 25px 9px}\nheader b{font:600 19px var(--serif)}\nsection{padding:8px 25px 22px;background:radial-gradient(circle at 93% 0%,transparent 0 58px,#edd4a640 59px,transparent 60px 71px,#edd4a620 72px,transparent 73px 90px,#edd4a624 91px,transparent 92px),linear-gradient(#143342,#1c4451)}\nh1,p{margin:0}\nh1{font:600 clamp(22px,5vw,28px)/1.3 var(--serif);letter-spacing:.02em}\n.date{font-size:14px;color:#d7e5e6;margin-top:6px}\n.lines{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}\n.lines div{border-top:1px solid #93a9a9;padding-top:9px}\n.lines span{display:block;color:var(--gold);font:14px/1.45 system-ui,sans-serif;white-space:pre-wrap}\n.lines strong{font:600 clamp(17px,4vw,23px)/1.4 var(--serif)}\narticle{padding:20px 25px 12px}\n.summary{color:var(--wine);font-size:14px;line-height:1.45;margin-bottom:10px}\n.summary b{font:600 23px/1 var(--serif)}\ntable{width:100%;border-collapse:collapse;margin:16px 0 21px;font-size:15px;text-align:left}\nth,td{padding:8px 3px;border-bottom:1px solid #e1d8cd;overflow-wrap:anywhere}\nth{color:var(--wine);font-weight:600}\nthead th{font-size:13px;background:#f3e9de}\naside{padding:12px 14px;border-left:3px solid #ac8357;background:#f8f1e8;color:var(--sub);font-size:13px}\ncode{display:block;font:600 14px/1.5 system-ui,sans-serif;color:var(--wine);overflow-wrap:anywhere;user-select:all;margin-top:4px}\nfooter{color:var(--sub);font-size:12px;padding:0 25px 18px}\n@media(max-width:530px){body{padding:6px}header,section,article,footer{padding-left:15px;padding-right:15px}table{font-size:13px}thead th,code{font-size:12px}header b{font-size:17px}.lines{gap:8px}}\n@media print{@page{margin:10mm}body{padding:0;color:black;background:white}main{box-shadow:none;border:1px solid #aaa;break-inside:avoid}section,header,.date,.lines span{background:white;color:#172e35}header{border-bottom:1px solid #bbb}th,td{padding:6px 3px}}";
+const cardPolicy = "default-src 'none'; script-src 'none'; style-src 'sha256-s17YLoL1TfmTIVQp6dpEomgze7gCvImOxZmnKwWmpZk='; img-src 'none'; connect-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
+
+function cardLanguage(lang){
+  if(typeof lang!=='string'||!Object.hasOwn(wording,lang))throw Error('Unsupported card language');
+  return wording[lang];
+}
+function hasCard(code){
+  return typeof code==='string'&&records.some(r=>r.code===code);
+}
+function cardLabel(lang){
+  return cardLanguage(lang).save;
+}
+const cardTag=(tag,inside)=>'<'+tag+'>'+inside+'</'+tag+'>';
+function cardHTML(code,lang){
+  if(!hasCard(code))throw Error('Unknown preset');
+  const t=cardLanguage(lang);
+  const idx=records.findIndex(r=>r.code===code);
+  const r=records[idx];
+  const quote=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const labels=r.labels.map(([a,b],side)=>{
+    const first=idx===0?b:idx===2?t.extra+' '+a:a;
+    return '<div><span>'+['A','B'][side]+'  ·  '+quote(first)+'</span><strong>'+quote(idx===0?a:b)+'</strong></div>';
+  }).join('');
+  const compare=[0,4,8,6].map(n=>{
+    const [h,a,sa,b,sb]=r.rows[n];
+    const name=t.houses?t.houses[n]:h;
+    return '<tr><th scope="row">'+quote(name)+'</th><td>'+a+' · '+quote(sa||t.empty)+'</td><td>'+b+' · '+quote(sb||t.empty)+'</td></tr>';
+  }).join('');
+  const style=cardTag('style',cardCSS);
+  return `<!doctype html>
+<html lang="${t.localeTag}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${cardPolicy}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>${quote(t.brand)} · ${quote(t.names[idx])}</title>
+${style}
+</head>
+<body>
+<main>
+ <header><div><b>${quote(t.brand)}</b>　1.4</div><small>${quote(t.fiction)}　0${idx+1} / 03</small></header>
+ <section>
+  <h1>${quote(t.questions[idx])}</h1>
+  <p class="date">${quote(r.context)}</p>
+  <div class="lines">${labels}</div>
+ </section>
+ <article>
+  <p class="summary"><b>${r.count}/12</b> ${quote(t.total)}　·　${quote(t.branch)} ${r.branches}　·　${quote(t.star)} ${r.stars}</p>
+  <p>${quote(t.explain[idx])}</p>
+  <table><thead><tr><th>${quote(t.four)}</th><th>A</th><th>B</th></tr></thead><tbody>${compare}</tbody></table>
+  <aside><span>${quote(t.replay)}</span><code>${quote(t.names[idx])}</code></aside>
+ </article>
+ <footer>${quote(t.notice)}</footer>
+</main>
+</body>
+</html>`;
+}
+function downloadCard(code,lang){
+  const content=cardHTML(code,lang);
+  const file=new Blob([content],{type:'text/html;charset=utf-8'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(file);
+  link.download='ziwei-1.4-'+['minute','longitude','midnight'][records.findIndex(r=>r.code===code)]+'-'+lang+'.html';
+  document.body.append(link);
+  try{link.click()}
+  finally{link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000)}
+}
+
+(function start(examples,languages){
+  const $=id=>document.getElementById(id);
+  const print=(id,value)=>{$(id).textContent=value};
+  const buttons=Array.from(document.querySelectorAll('nav button'));
+  let i=0,match=false,chosen=0,revision=0;
+  const official='https://stoneuncle9.github.io/ziwei-compare-demo/';
+  const online=location.origin+location.pathname===official||location.origin+location.pathname===official+'index.html';
+  const keys=['minute','longitude','midnight'];
+  function shareValue(){
+    const lang=$('lang').value;
+    return online?official+'#'+lang+'-'+keys[i]:languages[lang].names[i];
+  }
+  function openCase(){
+    const found=/^#(zh|tw|en|ja)-(minute|longitude|midnight)$/.exec(location.hash);
+    if(found){$('lang').value=found[1];i=keys.indexOf(found[2])}
+    else{i=0}
+    chosen=0;match=false;paint();
+  }
+  function rememberCase(){
+    if(online){
+      try{history.replaceState(null,'',shareValue())}catch{}
+    }
+  }
+  const order=[...'巳午未申辰酉卯戌寅丑子亥'];
+  const palaces=order.map(branch=>{
+    const node=document.createElement('button');
+    node.className='palace';
+    node.addEventListener('click',()=>{
+      chosen=examples[i].rows.findIndex(row=>row[1]===branch);
+      paint();
+    });
+    $('ring').append(node);
+    return node;
+  });
+  function paint(){
+    const lang=$('lang').value;
+    const t=languages[lang],sample=examples[i];
+    document.documentElement.lang={zh:'zh-Hans',tw:'zh-Hant',en:'en',ja:'ja'}[lang];
+    document.title=t.brand+' · 1.4 · '+t.names[i];
+    $('lang').setAttribute('aria-label',t.locale);
+    $('guide').setAttribute('aria-label',t.guide);
+    for(const key of ['brand','notice','basis','privacy','inspect'])print(key,t[key]);
+    print('intro',t.about);
+    revision++;
+    $('share').hidden=match;
+    print('code',match?'':shareValue());
+    print('instructions',match?t.restore:online?t.names[i]:t.replay);
+    print('copy',online?t.onWeb:t.copyText);
+    print('save',t.save);
+    print('result',match?'':t.scope);
+    print('question',t.questions[i]);
+    print('context',sample.context);
+    buttons.forEach((button,j)=>{
+      button.setAttribute('aria-pressed',String(j===i));
+      button.textContent=t.names[j];
+    });
+    $('pair').classList.toggle('reverse',i===2);
+    for(const [j,name] of ['a','b'].entries()){
+      const [first,second]=sample.labels[match?0:j];
+      print(name+'Label',i===2?t.extra+' '+first:i===1?first:second);
+      print(name+'Value',i===0?first:second);
+    }
+    print('toggle',match?t.try[i]:t.reset);
+    print('why',match?t.same:t.explain[i]);
+    print('total',(match?0:sample.count)+'/12');
+    print('stars',match?0:sample.stars);
+    print('branches',match?0:sample.branches);
+    for(const key of ['total','star','branch'])print(key+'Label',t[key]);
+    palaces.forEach((node,j)=>{
+      const n=sample.rows.findIndex(row=>row[1]===order[j]);
+      const [house,branch]=sample.rows[n];
+      const tag=document.createElement('b');
+      tag.textContent=branch;
+      node.replaceChildren(house,tag);
+      if(t.houses){
+        const local=document.createElement('small');
+        local.textContent=t.houses[n];
+        node.append(local);
+      }
+      node.setAttribute('aria-pressed',String(n===chosen));
+    });
+    const [name,a,sa,b,sb]=sample.rows[chosen];
+    print('house',name);
+    $('gloss').hidden=!t.houses;
+    print('gloss',t.houses?t.houses[chosen]:'');
+    print('first','A  '+a+' · '+(sa||t.empty));
+    print('second','B  '+(match?a:b)+' · '+((match?sa:sb)||t.empty));
+  }
+  $('copy').addEventListener('click',async()=>{
+    if(match)return;
+    const t=languages[$('lang').value],token=++revision;
+    try{
+      await navigator.clipboard.writeText(shareValue());
+      if(token===revision)print('result',(online?t.onlineHint:t.copied)+' '+t.scope);
+    }catch{
+      if(token===revision)print('result',(online?t.onlineManual:t.manual)+' '+t.scope);
+    }
+  });
+  $('save').addEventListener('click',()=>{
+    if(!match)downloadCard(examples[i].code,$('lang').value);
+  });
+  $('lang').addEventListener('change',()=>{rememberCase();paint()});
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+    i=index;chosen=0;match=false;rememberCase();paint();
+  }));
+  $('toggle').addEventListener('click',()=>{match=!match;paint()});
+  window.addEventListener('hashchange',openCase);
+  openCase();
+})(records,wording);
+})();
+</script>
+</body>
+</html>
