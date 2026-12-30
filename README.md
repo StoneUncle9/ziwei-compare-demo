@@ -2,17 +2,23 @@
 
 # 紫微排盘对照 · Zi Wei Compare
 
-**同样是换一条规则，为什么有时变了十宫，有时一宫都没变？**
+**十二宫里，十宫换了主星。你能在 30 秒内找出没变的两宫吗？**
 
-[**打开演示**](https://stoneuncle9.github.io/ziwei-compare-demo/#zh-minute)　·　[**挑战找两宫**](https://stoneuncle9.github.io/ziwei-compare-demo/#zh-two-stay)　·　[**查看四化**](https://stoneuncle9.github.io/ziwei-compare-demo/#zh-four-stars)
+[**开始找两宫 →**](https://stoneuncle9.github.io/ziwei-compare-demo/#zh-two-stay)　·　[从第一关开始](https://stoneuncle9.github.io/ziwei-compare-demo/#zh-minute)　·　[主星没变，四化呢？](https://stoneuncle9.github.io/ziwei-compare-demo/#zh-four-stars)
 
-[![操作演示。还原时间、找出两座不变的宫，再点选四化查看星曜和宫位。](demo.gif)](https://stoneuncle9.github.io/ziwei-compare-demo/#zh-two-stay)
+五个虚构案例 · 不填生日 · 可离线使用 · 个人非商业学习
+
+[![还原时间，找出第一个不变的宫，再点化权对照星曜与宫位。](demo.gif)](https://stoneuncle9.github.io/ziwei-compare-demo/#zh-two-stay)
 
 [简体中文](https://stoneuncle9.github.io/ziwei-compare-demo/#zh-minute)　·　[繁體中文](https://stoneuncle9.github.io/ziwei-compare-demo/#tw-minute)　·　[English](https://stoneuncle9.github.io/ziwei-compare-demo/#en-minute)　·　[日本語](https://stoneuncle9.github.io/ziwei-compare-demo/#ja-minute)
 
 </div>
 
-## 先试这两组
+## 先找两宫，再看四化
+
+点任一宫，看盘心的 A、B 两行。地支相同、主星也相同，就找对了一宫。动图只提示第一宫，另一宫留给你。30 秒是挑战目标，时间到了仍能继续。
+
+五关顺序任选。看答案不计过关，点「再找一次」可以重试。切换案例和语言会保留进度，刷新后清零。完成五关后，可以回看五组变化。欢迎把原案例链接发给朋友，或点 **Star** 收藏。
 
 |  | 改变的条件 | 试一试 |
 | --- | --- | --- |
@@ -36,14 +42,38 @@
 - [换个经度](https://stoneuncle9.github.io/ziwei-compare-demo/#zh-longitude)　同样是东八区 10:50，东经 87.62° 和 121.47° 的真太阳时估算分属辰时与巳时。
 - [晚子换日](https://stoneuncle9.github.io/ziwei-compare-demo/#zh-midnight)　同一晚 23:30，按零点或子初换日，命宫仍在丑，主星分布却不同。
 
+## 怎么核对这五组
+
+| 案例 | 地支不同的宫 | 主星不同的宫 | 合计有变化的宫 |
+| --- | ---: | ---: | ---: |
+| 差一分钟 | 12 | 12 | 12 |
+| 换个经度 | 12 | 12 | 12 |
+| 晚子换日 | 0 | 12 | 12 |
+| 找两宫 | 0 | 10 | 10 |
+| 看四化 | 0 | 0 | 0 |
+
+同一宫即使两项都变，也只计一次。四化按禄、权、科、忌分别核对所标记的星，换星才计一次。点击「把 B 还原成 A」，变化应归零。恢复原对照，数字应与上表一致。
+
+1.5 在本地用独立计算和历表复核了五组共十张盘。逐一比对 60 对同名宫、140 个主星落点和 40 个生年四化标记。页面只展示选定的对照项。所有案例均使用东八区，真太阳时为估算值，立春按当日换年，不按交节时刻切换。核对范围限于这五组及所列规则。
+
+如发现差异，请只描述案例名、语言、操作和预期结果。请勿提交个人出生资料。安全问题请从仓库 **Security → Report a vulnerability** 私密报告。
+
 ## 使用范围
 
 **五组预先计算的虚构案例，无需登录或输入生日。** 页面只提供固定对照。宫位按名称对齐，地支或主星任一不同计一宫。四化不计入这个数字。案例展示特定口径下的差异，不能推断出现比例或预测个人经历。
 
-下载 [index.html](index.html) 即可离线运行。线上可分享固定案例链接，离线可按案例名重现。页面不使用分析脚本，不上传选择。[GitHub Pages 的访问记录说明](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+下载 [index.html](index.html) 即可离线运行。线上只分享固定案例链接。离线可按案例名重现，卡片上的原案例链接需主动点击才会联网。页面不使用分析脚本，不上传选择。[GitHub Pages 的访问记录说明](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
 
-1.4 轻量演示仅供个人非商业学习。欢迎分享原页面链接，未经书面许可不得商用、另行部署或分发文件。详见[演示许可](LICENSE)。动图记录实际浏览器操作，使用 [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc)，遵循 [SIL OFL 1.1](https://github.com/google/fonts/blob/main/ofl/notosanssc/OFL.txt)。
+1.5 轻量演示仅供个人非商业学习。欢迎分享原页面链接，未经书面许可不得商用、另行部署或分发文件。详见[演示许可](LICENSE)。动图记录实际浏览器操作，使用 [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc)，遵循 [SIL OFL 1.1](https://github.com/google/fonts/blob/main/ofl/notosanssc/OFL.txt)。
 
 ### English
 
-[Find the two unchanged palaces](https://stoneuncle9.github.io/ziwei-compare-demo/#en-two-stay) or [trace all four transformation marks](https://stoneuncle9.github.io/ziwei-compare-demo/#en-four-stars). Five fictional examples run in your browser without birth details or an account. You can also save the HTML file for offline use. Personal study only. [Terms](LICENSE).
+[Find the two unchanged palaces](https://stoneuncle9.github.io/ziwei-compare-demo/#en-two-stay) or [trace all four transformation marks](https://stoneuncle9.github.io/ziwei-compare-demo/#en-four-stars). Aim for 30 seconds. There is no time limit. Solve all five to see a recap. Five fictional examples run in your browser without birth details or an account. You can also save the HTML file for offline use. Personal study only. [Terms](LICENSE).
+
+### 繁體中文
+
+[挑戰找兩宮](https://stoneuncle9.github.io/ziwei-compare-demo/#tw-two-stay) · [查看四化](https://stoneuncle9.github.io/ziwei-compare-demo/#tw-four-stars)。五關順序任選，查看答案不計過關。只分享原頁連結，卡片限個人非商業學習。
+
+### 日本語
+
+[二宮探しに挑戦](https://stoneuncle9.github.io/ziwei-compare-demo/#ja-two-stay) · [四化を比較](https://stoneuncle9.github.io/ziwei-compare-demo/#ja-four-stars)。五問は好きな順に解けます。答えを表示した場合は再挑戦できます。リンクのみ共有可能です。カードは個人の非営利学習用です。

@@ -2,12 +2,12 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q6c5ScKIB2fqSGjZLws0vLNtf5pAenVhKjXOTOZDGME='; style-src 'sha256-s1IppFE4iBwWR/STa0QRKPD/icCjJKSPmKUSWRy4EfE='; img-src 'none'; connect-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qUF6Jl8Owj7vSKIb8BSOxhcqDYP+odGsn06iGj0qnbI='; style-src 'sha256-HkK8jWl5itHoL10DOQykRhF5BrWB+bCz3ENJa1/VWLc='; img-src 'none'; connect-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="description" content="为什么出生时间差一分钟，命盘会不同？用五个虚构案例比较紫微斗数的时辰、经度、换日、换年与四化。无需输入生日，可离线体验。">
-<title>紫微排盘对照 · Zi Wei Compare 1.4</title>
+<title>紫微排盘对照 · Zi Wei Compare 1.5</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#33272d;--wine:#6b3144;--paper:#fbf8f3;--line:#e4d9d4;--muted:#685b5f;--serif:Georgia,'Songti SC','Noto Serif CJK SC',serif;font:15px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper)}
@@ -236,6 +236,83 @@ h1{font-size:clamp(25px,3.1vw,32px);margin:0 0 6px;letter-spacing:-.025em;line-h
  #markRows button>b{font-size:11px;width:20px;height:20px;min-width:20px}
 }
 
+#level{font-size:13px;color:var(--wine);font-weight:650;white-space:nowrap}
+#topline{display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap}
+nav button[data-done="yes"]::before{content:'✓';display:inline}
+#quiz,#finish{border-radius:13px;background:#f1e9df;padding:12px 14px;margin:10px 0}
+#quiz,#picks{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#task{flex:1 1 120px;font-weight:600;font-size:15px}
+#picks{flex:1 1 175px;flex-wrap:nowrap}
+#picks button{background:white;color:var(--wine);border:1px solid #dac7bf;flex:auto;padding:5px 8px;font-weight:600}
+#picks button:active,#next,#restart{color:white;background:var(--wine)}
+#next,#restart{padding:7px 14px}
+#verdict{font-size:14px;font-weight:600;color:var(--wine)}
+#quiz[data-mode="find"]{background:none;padding:0;margin:7px 0;color:var(--wine)}
+#finish{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#173746;color:#fff3db;padding:18px}
+#favorite{color:#ffe0a4;text-underline-offset:4px;padding:9px 0}
+#finish button{background:#ffedcf;color:#5c2c3c}
+#details{margin:16px auto;color:var(--muted);font-size:14px}
+#details summary{cursor:pointer;color:var(--wine);font-weight:600;padding:10px 0}
+#details p{max-width:760px;line-height:1.75}
+#mission{margin-top:6px}
+#guide{scroll-margin-top:10px}
+@media(max-width:789px){
+ header{padding:6px 0;gap:1px 5px}
+ nav{margin-top:7px;gap:2px;padding:3px}
+ main{margin:10px 0;gap:6px}
+ section{display:contents}
+ #question{font-size:21px;margin:0}
+ #pair{margin:0;gap:6px}
+ #pair>div{padding:5px 8px;border-radius:10px}
+ #pair strong{font-size:13px}
+ #pair em{margin:1px 0 0;font-size:19px}
+ #toggle{font-size:14px}
+ .stats{margin:0;padding:0}
+ .stats b,#total{font-size:20px}
+ .stats span{font-size:12px}
+ #quiz{margin:0;padding:7px 8px}
+ #quiz[data-mode="find"]{margin:0}
+ #mission{margin:0;padding:1px 8px}
+ #why,#basis,#markWhy{margin:2px 0;font-size:14px}
+ #why,#basis{order:3}
+ #markPanel{margin:0}
+ #markTitle{margin:0 0 3px}
+ #markWhy{display:none}
+ #markRows{gap:3px}
+ #markRows button{padding:3px}
+ #ring{max-width:420px;margin:auto}
+ #feedback{margin:3px 0;padding:4px}
+ main[data-mode="find"] #pair,main[data-mode="find"] #toggle{order:2}
+ main[data-mode="find"] #why{order:1}
+ main[data-mode="marks"] #quiz{order:2}
+ main[data-mode="marks"] #toggle{order:2}
+ main[data-mode="marks"] #basis{display:block}
+ #bridge{padding:12px}
+}
+@media(max-width:360px){#level,#context{font-size:12px}#picks{flex-basis:140px}#picks button{font-size:13px}}
+@media(max-width:789px){
+ main{align-items:stretch}
+ #quiz{width:100%}
+ #picks{flex:1 1 158px}
+ #picks button{font-size:14px}
+ #markPanel:not([hidden])+#basis{display:block}
+ #markWhy{display:none}
+ #mission{width:100%}
+ #pair>div,#pair em{min-width:0;overflow-wrap:anywhere}
+ #level{margin-left:auto}
+ #topline{align-items:baseline}
+}
+#recap{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;flex:1 0 100%;list-style:none;padding:0;margin:0}
+#recap li{display:flex;flex-direction:column;gap:3px;padding:9px;background:#ffffff11;border-radius:8px}
+#recap b{color:#ffe0a4}
+#recap span{font-size:13px}
+#recap small{color:#e1e9e9}
+@media(max-width:789px){
+ #recap{grid-template-columns:1fr}
+ #recap li{display:grid;grid-template-columns:1fr 1fr auto;align-items:center}
+ #finish{padding:13px}
+}
+@media(min-width:990px){main{min-height:578px}}
 </style>
 </head>
 <body>
@@ -248,7 +325,7 @@ h1{font-size:clamp(25px,3.1vw,32px);margin:0 0 6px;letter-spacing:-.025em;line-h
 <main>
   <section>
     <h1 id="question"></h1>
-    <p id="context"></p>
+    <div id="topline"><p id="context"></p><span id="level"></span></div>
     <div id="pair" class="cards">
       <div><strong><b>A</b><span id="aLabel"></span></strong><em id="aValue"></em></div>
       <div><strong><b>B</b><span id="bLabel"></span></strong><em id="bValue"></em></div>
@@ -260,6 +337,11 @@ h1{font-size:clamp(25px,3.1vw,32px);margin:0 0 6px;letter-spacing:-.025em;line-h
         <div><b id="branches"></b><span id="branchLabel"></span></div>
         <div><b id="stars"></b><span id="starLabel"></span></div>
       </div>
+    </div>
+    <div id="quiz">
+      <span id="task"></span>
+      <div id="picks"><button></button><button></button></div>
+      <span id="verdict" role="status"></span><button id="next" hidden></button>
     </div>
     <p id="why"></p>
     <div id="mission" hidden><span id="progress" role="status"></span><button id="answer"></button></div>
@@ -280,6 +362,10 @@ h1{font-size:clamp(25px,3.1vw,32px);margin:0 0 6px;letter-spacing:-.025em;line-h
     <span id="feedback" role="status"></span><figcaption id="inspect"></figcaption>
   </figure>
 </main>
+    <div id="finish" hidden><strong id="done" role="status"></strong><ol id="recap"></ol>
+      <a id="favorite" href="https://github.com/StoneUncle9/ziwei-compare-demo" rel="noopener noreferrer" target="_blank"></a>
+      <button id="restart"></button>
+    </div>
     <div id="bridge">
       <p id="instructions"></p>
       <div id="share">
@@ -288,17 +374,24 @@ h1{font-size:clamp(25px,3.1vw,32px);margin:0 0 6px;letter-spacing:-.025em;line-h
       </div>
       <p id="result" role="status"></p>
     </div>
-<footer><div>1.4 · <span id="notice">仅供个人非商业学习。未经书面许可不得商用。</span></div><p id="privacy"></p></footer>
+<details id="details"><summary id="check"></summary><p id="fact"></p></details>
+<footer><div>1.5 · <span id="notice">仅供个人非商业学习。未经书面许可不得商用。</span></div><p id="privacy"></p></footer>
 <script>
 "use strict";
 (()=>{
 // Only these five precomputed fictional comparisons are available.
 // None of the parameters accepts personal text, chart values or markup.
-const records = [{"code":"Zi Wei 1.4 / moment / Z093 + Z094","context":"2000-02-29 · UTC+8","labels":[["00:59","子"],["01:00","丑"]],"count":12,"branches":12,"stars":12,"rows":[["命宫","寅","武曲 天相","丑","紫微 破军"],["兄弟","丑","天同 巨门","子","天机"],["夫妻","子","贪狼","亥",""],["子女","亥","太阴","戌","太阳"],["财帛","戌","廉贞 天府","酉","武曲 七杀"],["疾厄","酉","","申","天同 天梁"],["迁移","申","破军","未","天相"],["仆役","未","","午","巨门"],["官禄","午","紫微","巳","廉贞 贪狼"],["田宅","巳","天机","辰","太阴"],["福德","辰","七杀","卯","天府"],["父母","卯","太阳 天梁","寅",""]]},{"code":"Zi Wei 1.4 / region / Z111 + Z112","context":"2024-06-20 · 10:50 · UTC+8","labels":[["87.62° E","≈ 08:39 · 辰"],["121.47° E","≈ 10:54 · 巳"]],"count":12,"branches":12,"stars":12,"rows":[["命宫","寅","","丑","天梁"],["兄弟","丑","紫微 破军","子","廉贞 天相"],["夫妻","子","天机","亥","巨门"],["子女","亥","","戌","贪狼"],["财帛","戌","太阳","酉","太阴"],["疾厄","酉","武曲 七杀","申","紫微 天府"],["迁移","申","天同 天梁","未","天机"],["仆役","未","天相","午","破军"],["官禄","午","巨门","巳","太阳"],["田宅","巳","廉贞 贪狼","辰","武曲"],["福德","辰","太阴","卯","天同"],["父母","卯","天府","寅","七杀"]]},{"code":"Zi Wei 1.4 / rule / Z001","context":"2000-12-31 · 23:30 · UTC+8","labels":[["00:00","2000-12-31"],["23:00","2001-01-01"]],"count":12,"branches":0,"stars":12,"rows":[["命宫","丑","天机","丑",""],["兄弟","子","破军","子","七杀"],["夫妻","亥","太阳","亥","天梁"],["子女","戌","武曲","戌","紫微 天相"],["财帛","酉","天同","酉","天机 巨门"],["疾厄","申","七杀","申","贪狼"],["迁移","未","天梁","未","太阳 太阴"],["仆役","午","廉贞 天相","午","武曲 天府"],["官禄","巳","巨门","巳","天同"],["田宅","辰","贪狼","辰","破军"],["福德","卯","太阴","卯",""],["父母","寅","紫微 天府","寅","廉贞"]]},{"code":"Zi Wei 1.4 / rule / Z136","context":"2025-01-29 · 14:00 · UTC+8","labels":[["正月初一","乙巳"],["立春日","甲辰"]],"count":10,"branches":0,"stars":10,"rows":[["命宫","未","","未",""],["兄弟","午","七杀","午","紫微"],["夫妻","巳","天梁","巳","天机"],["子女","辰","紫微 天相","辰","七杀"],["财帛","卯","天机 巨门","卯","太阳 天梁"],["疾厄","寅","贪狼","寅","武曲 天相"],["迁移","丑","太阳 太阴","丑","天同 巨门"],["仆役","子","武曲 天府","子","贪狼"],["官禄","亥","天同","亥","太阴"],["田宅","戌","破军","戌","廉贞 天府"],["福德","酉","","酉",""],["父母","申","廉贞","申","破军"]],"marks":[["禄","天机","财帛","廉贞","田宅"],["权","天梁","夫妻","破军","父母"],["科","紫微","子女","武曲","疾厄"],["忌","太阴","迁移","太阳","财帛"]]},{"code":"Zi Wei 1.4 / rule / Z137","context":"2025-02-02 · 14:00 · UTC+8","labels":[["正月初一","乙巳"],["立春日","甲辰"]],"count":0,"branches":0,"stars":0,"rows":[["命宫","未","天梁","未","天梁"],["兄弟","午","廉贞 天相","午","廉贞 天相"],["夫妻","巳","巨门","巳","巨门"],["子女","辰","贪狼","辰","贪狼"],["财帛","卯","太阴","卯","太阴"],["疾厄","寅","紫微 天府","寅","紫微 天府"],["迁移","丑","天机","丑","天机"],["仆役","子","破军","子","破军"],["官禄","亥","太阳","亥","太阳"],["田宅","戌","武曲","戌","武曲"],["福德","酉","天同","酉","天同"],["父母","申","七杀","申","七杀"]],"marks":[["禄","天机","迁移","廉贞","兄弟"],["权","天梁","命宫","破军","仆役"],["科","紫微","疾厄","武曲","田宅"],["忌","太阴","财帛","太阳","官禄"]]}];
-const wording = {"zh":{"brand":"紫微排盘对照","locale":"语言","notice":"仅供个人非商业学习。未经书面许可不得商用。","about":"五组虚构案例 · 无需填写生日","guide":"选择一组对照","names":["差一分钟","换个经度","晚子换日","找两宫","看四化"],"questions":["差一分钟，命宫怎么变了？","同一刻，为什么分属两个时辰？","夜里 11 点半，按哪天排盘？","哪两宫没有变化？","十二宫都一样，四化呢？"],"explain":["已跨时辰交界。00:59 属子时，01:00 属丑时，命宫从寅移至丑。换成 00:58 和 00:59，盘面相同。","两地钟表都显示 10:50。按经度估算真太阳时，西边还在辰时，东边已经到了巳时。","同是子时，分别按零点和 23 点换日，排盘日便相差一天。命宫仍在丑，主星分布却变了。","只换一条规则，10 宫的主星变了。点盘面，找出剩下两宫。","年干从乙变甲，四化对应的星曜全换了。"],"try":["把 B 调到 01:00","把 B 换到东经 121.47°","让 B 在 23 点换日","让 B 在立春日换年","让 B 在立春日换年"],"reset":"把 B 还原成 A","same":"现在 A、B 条件相同，十二宫的地支和主星都一致。再改一项看看。","total":"宫位有变化","branch":"地支变化","star":"主星变化","empty":"无主星","extra":"换日","inspect":"点选任一宫，在盘心对照 A 与 B 的地支和主星。","basis":"按宫名对齐。地支或主星不同记一宫，四化另计。","privacy":"案例已预先计算，页面不上传或保存选择。在线版由 GitHub Pages 托管。","localeTag":"zh-Hans","fiction":"虚构练习","four":"宫位","replay":"在本页上方选择同名案例","save":"保存离线卡片","copyText":"复制案例名","copied":"已复制案例名","manual":"请手动选中并复制案例名。","restore":"恢复对照后可复制案例或保存卡片。","scope":"只含固定示例。卡片供个人学习，请勿转发文件。","onWeb":"复制案例链接","onlineHint":"已复制链接，打开即可复现这组对照。","onlineManual":"请选中上面的链接并复制。","male":"虚构男命","female":"虚构女命","newYear":["正月初一换年","立春日换年"],"marks":"四化变化","kinds":["禄","权","科","忌"],"progress":"已找到","won":"找齐了！命宫和福德宫的地支未变，两边都无主星。","found":"这一宫没变","miss":"这一宫有变化","hint":"再试一宫","again":"再找一次","markHint":"点一行，盘中会标出 A 和 B 各落在哪一宫。","markNote":"生年四化按年干标记星曜，单独比较。","reveal":"看答案","cardHint":"命宫和福德宫不变，两边都没有主星。"},"tw":{"brand":"紫微排盤對照","locale":"語言","notice":"僅供個人非商業學習。未經書面許可不得商用。","about":"五組虛構案例 · 無需填寫生日","guide":"選擇一組對照","names":["差一分鐘","換個經度","晚子換日","找兩宮","看四化"],"questions":["差一分鐘，命宮怎麼變了？","同一刻，為什麼分屬兩個時辰？","夜裡 11 點半，按哪天排盤？","哪兩宮沒有變化？","十二宮都一樣，四化呢？"],"explain":["已跨時辰交界。00:59 屬子時，01:00 屬丑時，命宮從寅移至丑。換成 00:58 和 00:59，盤面相同。","兩地鐘錶都顯示 10:50。按經度估算真太陽時，西邊還在辰時，東邊已經到了巳時。","同是子時，分別按零點和 23 點換日，排盤日便相差一天。命宮仍在丑，主星分布卻變了。","只換一條規則，10 宮的主星變了。點盤面，找出剩下兩宮。","換年規則改變了年干。這一例主星落宮相同，四化標記卻全變了。"],"try":["把 B 調到 01:00","把 B 換到東經 121.47°","讓 B 在 23 點換日","讓 B 在立春日換年","讓 B 在立春日換年"],"reset":"把 B 還原成 A","same":"現在 A、B 條件相同，十二宮的地支和主星都一致。再改一項看看。","total":"宮位有變化","branch":"地支變化","star":"主星變化","empty":"無主星","extra":"換日","inspect":"點選任一宮，在盤心對照 A 與 B 的地支和主星。","basis":"按宮名對齊。地支或主星不同記一宮，四化另計。","privacy":"案例已預先計算，頁面不上傳或儲存選擇。線上版由 GitHub Pages 託管。","localeTag":"zh-Hant","fiction":"虛構練習","four":"宮位","replay":"在本頁上方選擇同名案例","save":"儲存離線卡片","copyText":"複製案例名稱","copied":"已複製案例名稱","manual":"請手動選取並複製案例名稱。","restore":"恢復對照後可複製案例或儲存卡片。","scope":"只含固定範例。卡片供個人學習，請勿轉傳檔案。","onWeb":"複製案例連結","onlineHint":"已複製連結，開啟即可重現這組對照。","onlineManual":"請選取上方的連結並複製。","male":"虛構男命","female":"虛構女命","newYear":["正月初一換年","立春日換年"],"marks":"四化變化","kinds":["祿","權","科","忌"],"progress":"已找到","won":"找齊了！命宮和福德宮的地支未變，兩邊都無主星。","found":"這一宮沒變","miss":"這一宮有變化","hint":"再試一宮","again":"再找一次","markHint":"點一列，盤中會標出 A 和 B 各落在哪一宮。","markNote":"生年四化按年干標記星曜，單獨比較。","reveal":"看答案","cardHint":"命宮和福德宮不變，兩邊都沒有主星。"},"en":{"brand":"Zi Wei Compare","locale":"Language","notice":"Personal study only. Commercial use requires written permission.","about":"Five fictional cases · No birth details required","guide":"Select a comparison","names":["One minute","Longitude","Late Zi","Find two","Four marks"],"questions":["What changes in one minute?","Same clock, different hours?","Which date applies at 23:30?","Which two palaces stay the same?","Same chart, different marks?"],"explain":["At 01:00 Zi gives way to Chou. Life moves from 寅 to 丑. At 00:58 and 00:59 the chart is identical.","Both clocks read 10:50. Solar time depends on longitude. The western estimate is still in 辰 while the eastern one falls in 巳.","Both times fall in Zi. Starting the day at 23:00 moves the chart date forward one day. The Life palace stays in 丑, but the stars change.","Ten palaces have different main stars. Tap the two that stay the same.","The year stem changes. In this example the main stars stay put, yet all four transformation marks change."],"try":["Set B to 01:00","Move B to 121.47° E","Start day B at 23:00","Start B’s year at Li Chun","Start B’s year at Li Chun"],"reset":"Make B match A","same":"Both sides now match. All twelve palaces have the same branches and main stars. Change one setting to compare.","total":"palaces differ","branch":"Branch changes","star":"Star changes","empty":"No main star","extra":"Day starts","inspect":"Choose a palace to compare its branch and main stars in the center.","basis":"Match by palace name. Count a branch or main-star change once. Marks are separate.","privacy":"Precomputed examples. This page neither saves nor uploads choices. The online version uses GitHub Pages.","houses":["Life","Siblings","Partner","Children","Wealth","Health","Travel","Friends","Career","Property","Fortune","Parents"],"localeTag":"en","fiction":"Fictional case","four":"Palace","replay":"Choose the matching tab at the top of this page","save":"Save offline card","copyText":"Copy case name","copied":"Case name copied.","manual":"Select and copy the case name manually.","restore":"Compare again to copy this case or save a card.","scope":"Fixed examples only. Keep downloaded cards for personal study.","onWeb":"Copy link","onlineHint":"Link copied. Open it to revisit this comparison.","onlineManual":"Select and copy the link above.","male":"Fictional male","female":"Fictional female","newYear":["Lunar New Year","Li Chun day"],"marks":"Marks changed","kinds":["Lu","Quan","Ke","Ji"],"progress":"Found","won":"Both found! Life and Fortune keep their branches and have no main stars on either side.","found":"Unchanged","miss":"Changed","hint":"Try another","again":"Retry","markHint":"Select a row to locate A and B on the chart.","markNote":"The year stem assigns four marks to stars. These are counted separately.","reveal":"Reveal","cardHint":"Life and Fortune are unchanged. Both lack main stars on each side."},"ja":{"brand":"紫微斗数の比較","locale":"言語","notice":"個人の非営利学習用です。書面による許可のない商用利用は禁止です。","about":"架空の5例 · 生年月日の入力は不要です","guide":"比較する例を選ぶ","names":["1 分の差","経度の差","夜の子の刻","二宮探し","四化"],"questions":["1 分違うと命宮はどう変わる？","同じ時刻でも時辰が違うのはなぜ？","夜 11 時半はどちらの日に入る？","変わらない二つの宮は？","十二宮が同じでも四化は？"],"explain":["01:00 に子の刻から丑の刻に移ると命宮が寅から丑へ移ります。00:58 と 00:59 は同じ命盤です。","両地点の時計は 10:50。経度から真太陽時を概算すると、西側はまだ辰の刻、東側はすでに巳の刻です。","どちらも子の刻ですが、日付の境目を 23 時にすると翌日の命盤になります。命宮は丑のままで、主星の配置が変わります。","年の切り替え方を変えると、十宮で主星が変わります。変わらない二宮をタップしてください。","年干が異なります。この例では主星の位置は同じでも、四化がすべて変わります。"],"try":["B を 01:00 にする","B を東経 121.47° にする","B の日付を 23 時に切り替える","B を立春の日に切り替える","B を立春の日に切り替える"],"reset":"B を A にそろえる","same":"A と B の条件をそろえると、十二宮の地支も主星も一致します。一つの条件を変えてみましょう。","total":"変化した宮","branch":"地支の変化","star":"主星の変化","empty":"主星なし","extra":"日替わり","inspect":"宮を選ぶと、中央で A と B の地支と主星を比べられます。","basis":"同名の宮で地支か主星が異なれば一宮と数えます。四化は別です。","privacy":"計算済みの例です。選択内容は送信・保存しません。オンライン版は GitHub Pages で配信しています。","localeTag":"ja","fiction":"架空の例","four":"宮","replay":"ページ上部から同名の例を選んでください","save":"カードを保存","copyText":"例の名前をコピー","copied":"例の名前をコピーしました。","manual":"例の名前を選択してコピーしてください。","restore":"比較に戻すとコピーやカードの保存ができます。","scope":"固定例のみです。カードは個人学習用です。再配布はご遠慮ください。","onWeb":"リンクをコピー","onlineHint":"リンクをコピーしました。同じ例を再現できます。","onlineManual":"上のリンクを選択してコピーしてください。","male":"架空の男性","female":"架空の女性","newYear":["旧暦の元日","立春の日"],"marks":"四化の変化","kinds":["禄","権","科","忌"],"progress":"発見","won":"正解！命宮と福徳宮は地支が同じで、双方に主星がありません。","found":"変化なし","miss":"変化あり","hint":"別の宮も確認","again":"もう一度","markHint":"行を選ぶと A と B の宮が表示されます。","markNote":"生年四化は年干で決まり、別に数えます。","reveal":"答え","cardHint":"命宮と福徳宮は変わらず、いずれも主星がありません。"}};
-const cardCSS = "*{box-sizing:border-box}\n:root{color-scheme:light;--paper:#fffcf6;--navy:#143342;--wine:#713548;--gold:#f6d699;--ink:#362c2d;--sub:#6f5b5b;--serif:'Songti SC','Noto Serif CJK SC',Georgia,serif}\nbody{margin:0;padding:22px;background:#efeae3;color:var(--ink);font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}\nmain{margin:auto;max-width:555px;border-radius:20px;overflow:hidden;box-shadow:0 8px 30px #4b273212;background:var(--paper)}\nheader,section{color:white;background:var(--navy)}\nheader{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;color:var(--gold);font-size:14px;padding:18px 25px 9px}\nheader b{font:600 19px var(--serif)}\nsection{padding:8px 25px 22px;background:radial-gradient(circle at 93% 0%,transparent 0 58px,#edd4a640 59px,transparent 60px 71px,#edd4a620 72px,transparent 73px 90px,#edd4a624 91px,transparent 92px),linear-gradient(#143342,#1c4451)}\nh1,p{margin:0}\nh1{font:600 clamp(22px,5vw,28px)/1.3 var(--serif);letter-spacing:.02em}\n.date{font-size:14px;color:#d7e5e6;margin-top:6px}\n.lines{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}\n.lines div{border-top:1px solid #93a9a9;padding-top:9px}\n.lines span{display:block;color:var(--gold);font:14px/1.45 system-ui,sans-serif;white-space:pre-wrap}\n.lines strong{font:600 clamp(17px,4vw,23px)/1.4 var(--serif)}\narticle{padding:20px 25px 12px}\n.summary{color:var(--wine);font-size:14px;line-height:1.45;margin-bottom:10px}\n.summary b{font:600 23px/1 var(--serif)}\ntable{width:100%;border-collapse:collapse;margin:16px 0 21px;font-size:15px;text-align:left}\nth,td{padding:8px 3px;border-bottom:1px solid #e1d8cd;overflow-wrap:anywhere}\nth{color:var(--wine);font-weight:600}\nthead th{font-size:13px;background:#f3e9de}\naside{padding:12px 14px;border-left:3px solid #ac8357;background:#f8f1e8;color:var(--sub);font-size:13px}\ncode{display:block;font:600 14px/1.5 system-ui,sans-serif;color:var(--wine);overflow-wrap:anywhere;user-select:all;margin-top:4px}\nfooter{color:var(--sub);font-size:12px;padding:0 25px 18px}\n@media(max-width:530px){body{padding:6px}header,section,article,footer{padding-left:15px;padding-right:15px}table{font-size:13px}thead th,code{font-size:12px}header b{font-size:17px}.lines{gap:8px}}\n@media print{@page{margin:10mm}body{padding:0;color:black;background:white}main{box-shadow:none;border:1px solid #aaa;break-inside:avoid}section,header,.date,.lines span{background:white;color:#172e35}header{border-bottom:1px solid #bbb}th,td{padding:6px 3px}}\ntable+table{margin-top:12px} @media print{body{font-size:14px} article,section{padding-top:12px;padding-bottom:10px} h1{font-size:22px} th,td{padding:4px 3px;font-size:13px} aside{margin:12px 0}}";
-const cardPolicy = "default-src 'none'; script-src 'none'; style-src 'sha256-KMwlX58H9HXqk7Ne3DwbEVooWNAdOegOy3hldsccTdU='; img-src 'none'; connect-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
+const records = [{"code":"Zi Wei 1.5 / moment / Z093 + Z094","context":"2000-02-29 · UTC+8","labels":[["00:59","子"],["01:00","丑"]],"count":12,"branches":12,"stars":12,"rows":[["命宫","寅","武曲 天相","丑","紫微 破军"],["兄弟","丑","天同 巨门","子","天机"],["夫妻","子","贪狼","亥",""],["子女","亥","太阴","戌","太阳"],["财帛","戌","廉贞 天府","酉","武曲 七杀"],["疾厄","酉","","申","天同 天梁"],["迁移","申","破军","未","天相"],["仆役","未","","午","巨门"],["官禄","午","紫微","巳","廉贞 贪狼"],["田宅","巳","天机","辰","太阴"],["福德","辰","七杀","卯","天府"],["父母","卯","太阳 天梁","寅",""]]},{"code":"Zi Wei 1.5 / region / Z111 + Z112","context":"2024-06-20 · 10:50 · UTC+8","labels":[["87.62° E","≈ 08:39 · 辰"],["121.47° E","≈ 10:54 · 巳"]],"count":12,"branches":12,"stars":12,"rows":[["命宫","寅","","丑","天梁"],["兄弟","丑","紫微 破军","子","廉贞 天相"],["夫妻","子","天机","亥","巨门"],["子女","亥","","戌","贪狼"],["财帛","戌","太阳","酉","太阴"],["疾厄","酉","武曲 七杀","申","紫微 天府"],["迁移","申","天同 天梁","未","天机"],["仆役","未","天相","午","破军"],["官禄","午","巨门","巳","太阳"],["田宅","巳","廉贞 贪狼","辰","武曲"],["福德","辰","太阴","卯","天同"],["父母","卯","天府","寅","七杀"]]},{"code":"Zi Wei 1.5 / rule / Z001","context":"2000-12-31 · 23:30 · UTC+8","labels":[["00:00","2000-12-31"],["23:00","2001-01-01"]],"count":12,"branches":0,"stars":12,"rows":[["命宫","丑","天机","丑",""],["兄弟","子","破军","子","七杀"],["夫妻","亥","太阳","亥","天梁"],["子女","戌","武曲","戌","紫微 天相"],["财帛","酉","天同","酉","天机 巨门"],["疾厄","申","七杀","申","贪狼"],["迁移","未","天梁","未","太阳 太阴"],["仆役","午","廉贞 天相","午","武曲 天府"],["官禄","巳","巨门","巳","天同"],["田宅","辰","贪狼","辰","破军"],["福德","卯","太阴","卯",""],["父母","寅","紫微 天府","寅","廉贞"]]},{"code":"Zi Wei 1.5 / rule / Z136","context":"2025-01-29 · 14:00 · UTC+8","labels":[["正月初一","乙巳"],["立春日","甲辰"]],"count":10,"branches":0,"stars":10,"rows":[["命宫","未","","未",""],["兄弟","午","七杀","午","紫微"],["夫妻","巳","天梁","巳","天机"],["子女","辰","紫微 天相","辰","七杀"],["财帛","卯","天机 巨门","卯","太阳 天梁"],["疾厄","寅","贪狼","寅","武曲 天相"],["迁移","丑","太阳 太阴","丑","天同 巨门"],["仆役","子","武曲 天府","子","贪狼"],["官禄","亥","天同","亥","太阴"],["田宅","戌","破军","戌","廉贞 天府"],["福德","酉","","酉",""],["父母","申","廉贞","申","破军"]],"marks":[["禄","天机","财帛","廉贞","田宅"],["权","天梁","夫妻","破军","父母"],["科","紫微","子女","武曲","疾厄"],["忌","太阴","迁移","太阳","财帛"]]},{"code":"Zi Wei 1.5 / rule / Z137","context":"2025-02-02 · 14:00 · UTC+8","labels":[["正月初一","乙巳"],["立春日","甲辰"]],"count":0,"branches":0,"stars":0,"rows":[["命宫","未","天梁","未","天梁"],["兄弟","午","廉贞 天相","午","廉贞 天相"],["夫妻","巳","巨门","巳","巨门"],["子女","辰","贪狼","辰","贪狼"],["财帛","卯","太阴","卯","太阴"],["疾厄","寅","紫微 天府","寅","紫微 天府"],["迁移","丑","天机","丑","天机"],["仆役","子","破军","子","破军"],["官禄","亥","太阳","亥","太阳"],["田宅","戌","武曲","戌","武曲"],["福德","酉","天同","酉","天同"],["父母","申","七杀","申","七杀"]],"marks":[["禄","天机","迁移","廉贞","兄弟"],["权","天梁","命宫","破军","仆役"],["科","紫微","疾厄","武曲","田宅"],["忌","太阴","财帛","太阳","官禄"]]}];
+const wording = {"zh":{"brand":"紫微排盘对照","locale":"语言","notice":"仅供个人非商业学习。未经书面许可不得商用。","about":"五组虚构案例 · 无需生日","guide":"选择一组对照","names":["差一分钟","换个经度","晚子换日","找两宫","看四化"],"questions":["差一分钟，命宫怎么变了？","同一刻，为什么分属两个时辰？","夜里 11 点半，按哪天排盘？","哪两宫没有变化？","主星没变，四化呢？"],"explain":["已跨时辰交界。00:59 属子时，01:00 属丑时，命宫从寅移至丑。换成 00:58 和 00:59，盘面相同。","两地钟表都显示 10:50。按经度估算真太阳时，西边还在辰时，东边已经到了巳时。","同是子时，分别按零点和 23 点换日，排盘日便相差一天。命宫仍在丑，主星分布却变了。","只换一条规则，10 宫的主星变了。点盘面，找出剩下两宫。","年干从乙变甲，四化对应的星曜全换了。"],"try":["把 B 调到 01:00","把 B 换到东经 121.47°","让 B 在 23 点换日","让 B 在立春日换年","让 B 在立春日换年"],"reset":"把 B 还原成 A","same":"现在 A、B 条件相同，十二宫的地支和主星都一致。再改一项看看。","total":"宫位有变化","branch":"地支变化","star":"主星变化","empty":"无主星","extra":"换日","inspect":"点选任一宫，在盘心对照 A 与 B 的地支和主星。","basis":"按宫名对齐。地支或主星不同记一宫，四化另计。","privacy":"案例已预先计算，页面不上传或保存选择。在线版由 GitHub Pages 托管。","localeTag":"zh-Hans","fiction":"虚构练习","four":"宫位","replay":"在本页上方选择同名案例","save":"保存离线卡片","copyText":"复制案例名","copied":"已复制案例名","manual":"请手动选中并复制案例名。","restore":"恢复对照后可复制案例或保存卡片。","scope":"只含固定示例。卡片供个人学习，请勿转发文件。","onWeb":"复制案例链接","onlineHint":"已复制链接，打开即可复现这组对照。","onlineManual":"请选中上面的链接并复制。","male":"虚构男命","female":"虚构女命","newYear":["正月初一换年","立春日换年"],"marks":"四化变化","kinds":["禄","权","科","忌"],"progress":"已找到","won":"找齐了！命宫和福德宫的地支未变，两边都无主星。","found":"这一宫没变","miss":"这一宫有变化","hint":"再试一宫","again":"再找一次","markHint":"点一行，盘中会标出 A 和 B 各落在哪一宫。","markNote":"只比较四个标记对应的星曜。","reveal":"看答案","cardHint":"命宫和福德宫不变，两边都没有主星。","quiz":["几点进入丑时？","哪边还在辰时？","哪一项没变？","点选两宫，试试 30 秒内找齐","B 的化忌落在哪颗星？"],"third":["主星分布","命宫地支"],"right":"答对了","wrong":"再对照 A 和 B，试一次","next":"下一关","shown":"已看答案 · 不计过关","finish":"五关完成","starsLink":"喜欢这次对照？去 GitHub 点 Star 收藏","restart":"重新挑战五关","check":"这些数字怎么算？","fact":"十二宫按宫名对齐，地支或主星不同只计一次。四化按禄、权、科、忌分别比较所标的星，不计入宫数。按东八区、案例指定的换日与换年规则核对了 60 对宫位、140 个主星落点和 40 个四化标记。这里只展示五组虚构对照，不能推断其他流派或真实人生。","solar":"真太阳时估算到秒，盘面略去秒数","origin":"回到原案例","startOver":"仅本次打开有效，刷新清零。","quick":"挑战进度","copyResult":"复制挑战链接"},"tw":{"brand":"紫微排盤對照","locale":"語言","notice":"僅供個人非商業學習。未經書面許可不得商用。","about":"五組虛構案例 · 無需生日","guide":"選擇一組對照","names":["差一分鐘","換個經度","晚子換日","找兩宮","看四化"],"questions":["差一分鐘，命宮怎麼變了？","同一刻，為什麼分屬兩個時辰？","夜裡 11 點半，按哪天排盤？","哪兩宮沒有變化？","主星沒變，四化呢？"],"explain":["已跨時辰交界。00:59 屬子時，01:00 屬丑時，命宮從寅移至丑。換成 00:58 和 00:59，盤面相同。","兩地鐘錶都顯示 10:50。按經度估算真太陽時，西邊還在辰時，東邊已經到了巳時。","同是子時，分別按零點和 23 點換日，排盤日便相差一天。命宮仍在丑，主星分布卻變了。","只換一條規則，10 宮的主星變了。點盤面，找出剩下兩宮。","換年規則改變了年干。這一例主星落宮相同，四化標記卻全變了。"],"try":["把 B 調到 01:00","把 B 換到東經 121.47°","讓 B 在 23 點換日","讓 B 在立春日換年","讓 B 在立春日換年"],"reset":"把 B 還原成 A","same":"現在 A、B 條件相同，十二宮的地支和主星都一致。再改一項看看。","total":"宮位有變化","branch":"地支變化","star":"主星變化","empty":"無主星","extra":"換日","inspect":"點選任一宮，在盤心對照 A 與 B 的地支和主星。","basis":"按宮名對齊。地支或主星不同記一宮，四化另計。","privacy":"案例已預先計算，頁面不上傳或儲存選擇。線上版由 GitHub Pages 託管。","localeTag":"zh-Hant","fiction":"虛構練習","four":"宮位","replay":"在本頁上方選擇同名案例","save":"儲存離線卡片","copyText":"複製案例名稱","copied":"已複製案例名稱","manual":"請手動選取並複製案例名稱。","restore":"恢復對照後可複製案例或儲存卡片。","scope":"只含固定範例。卡片供個人學習，請勿轉傳檔案。","onWeb":"複製案例連結","onlineHint":"已複製連結，開啟即可重現這組對照。","onlineManual":"請選取上方的連結並複製。","male":"虛構男命","female":"虛構女命","newYear":["正月初一換年","立春日換年"],"marks":"四化變化","kinds":["祿","權","科","忌"],"progress":"已找到","won":"找齊了！命宮和福德宮的地支未變，兩邊都無主星。","found":"這一宮沒變","miss":"這一宮有變化","hint":"再試一宮","again":"再找一次","markHint":"點一列，盤中會標出 A 和 B 各落在哪一宮。","markNote":"只比較四個標記對應的星曜。","reveal":"看答案","cardHint":"命宮和福德宮不變，兩邊都沒有主星。","quiz":["幾點進入丑時？","哪邊還在辰時？","哪一項沒變？","點選兩宮，試試 30 秒內找齊","B 的化忌落在哪顆星？"],"third":["主星分布","命宮地支"],"right":"答對了","wrong":"再對照 A 和 B，試一次","next":"下一關","shown":"已看答案 · 不計過關","finish":"五關完成","starsLink":"喜歡這次對照？去 GitHub 點 Star 收藏","restart":"重新挑戰五關","check":"這些數字怎麼算？","fact":"十二宮按宮名對齊，地支或主星不同只計一次。四化按祿、權、科、忌分別比較所標的星，不計入宮數。按東八區、案例指定的換日與換年規則核對了 60 對宮位、140 個主星落點和 40 個四化標記。只展示五組虛構對照，不能推斷其他流派或真實人生。","solar":"真太陽時估算到秒，盤面略去秒數","origin":"回到原案例","startOver":"僅本次開啟有效，重新整理歸零。","quick":"挑戰進度","copyResult":"複製挑戰連結"},"en":{"brand":"Zi Wei Compare","locale":"Language","notice":"Personal study only. Commercial use requires written permission.","about":"5 fictional cases · No birth data","guide":"Select a comparison","names":["One minute","Longitude","Late Zi","Find two","Four marks"],"questions":["What changes in one minute?","Same clock, different hours?","Which date applies at 23:30?","Which two palaces stay the same?","Same main stars. What about the marks?"],"explain":["At 01:00 Zi gives way to Chou. Life moves from 寅 to 丑. At 00:58 and 00:59 the chart is identical.","Both clocks read 10:50. Solar time depends on longitude. The western estimate is still in 辰 while the eastern one falls in 巳.","Both times fall in Zi. Starting the day at 23:00 moves the chart date forward one day. The Life palace stays in 丑, but the stars change.","Ten palaces have different main stars. Tap the two that stay the same.","The year stem changes. In this example the main stars stay put, yet all four transformation marks change."],"try":["Set B to 01:00","Move B to 121.47° E","Start day B at 23:00","Start B’s year at Li Chun","Start B’s year at Li Chun"],"reset":"Make B match A","same":"Both sides now match. All twelve palaces have the same branches and main stars. Change one setting to compare.","total":"palaces differ","branch":"Branch changes","star":"Star changes","empty":"No main star","extra":"Day starts","inspect":"Choose a palace to compare its branch and main stars in the center.","basis":"Match by palace name. Count a branch or main-star change once. Marks are separate.","privacy":"Precomputed examples. This page neither saves nor uploads choices. The online version uses GitHub Pages.","houses":["Life","Siblings","Partner","Children","Wealth","Health","Travel","Friends","Career","Property","Fortune","Parents"],"localeTag":"en","fiction":"Fictional case","four":"Palace","replay":"Choose the matching tab at the top of this page","save":"Save offline card","copyText":"Copy case name","copied":"Case name copied.","manual":"Select and copy the case name manually.","restore":"Compare again to copy this case or save a card.","scope":"Share links only. Keep downloaded cards for personal study.","onWeb":"Copy link","onlineHint":"Link copied. Open it to revisit this comparison.","onlineManual":"Select and copy the link above.","male":"Fictional male","female":"Fictional female","newYear":["Lunar New Year","Li Chun day"],"marks":"Marks changed","kinds":["Lu","Quan","Ke","Ji"],"progress":"Found","won":"Both found! Life and Fortune keep their branches and have no main stars on either side.","found":"Unchanged","miss":"Changed","hint":"Try another","again":"Retry","markHint":"Select a row to locate A and B on the chart.","markNote":"Count marks assigned to a different star.","reveal":"Reveal","cardHint":"Life and Fortune are unchanged. Both lack main stars on each side.","quiz":["When does Chou (丑) begin?","Which side is still in Chen (辰)?","What stays the same?","Find two in 30s · No cutoff","Which star carries Ji (忌) in B?"],"third":["Star layout","Life branch"],"right":"Correct","wrong":"Compare A and B and try again","next":"Next","shown":"Revealed · No credit","finish":"All five complete","starsLink":"Enjoyed this? Star the project on GitHub","restart":"Play again","check":"How are changes counted?","fact":"Compare palaces by name. Count a changed branch or main-star set once per palace. Count a mark separately if it moves to a different star. We checked 60 palace pairs, 140 main-star placements and 40 marks across five fictional UTC+8 cases under the stated day and year rules. These examples cannot predict personal outcomes or represent every tradition.","solar":"Estimated solar times, seconds omitted above","origin":"Open original case","startOver":"Progress resets on reload.","quick":"Progress","copyResult":"Copy challenge link"},"ja":{"brand":"紫微斗数の比較","locale":"言語","notice":"個人の非営利学習用です。書面による許可のない商用利用は禁止です。","about":"架空の五例 · 生年月日不要","guide":"比較する例を選ぶ","names":["1 分の差","経度の差","夜の子の刻","二宮探し","四化"],"questions":["1 分違うと命宮はどう変わる？","同じ時刻でも時辰が違うのはなぜ？","夜 11 時半はどちらの日に入る？","変わらない二つの宮は？","主星は同じ。四化は？"],"explain":["01:00 に子の刻から丑の刻に移ると命宮が寅から丑へ移ります。00:58 と 00:59 は同じ命盤です。","両地点の時計は 10:50。経度から真太陽時を概算すると、西側はまだ辰の刻、東側はすでに巳の刻です。","どちらも子の刻ですが、日付の境目を 23 時にすると翌日の命盤になります。命宮は丑のままで、主星の配置が変わります。","年の切り替え方を変えると、十宮で主星が変わります。変わらない二宮をタップしてください。","年干が異なります。この例では主星の位置は同じでも、四化がすべて変わります。"],"try":["B を 01:00 にする","B を東経 121.47° にする","B の日付を 23 時に切り替える","B を立春の日に切り替える","B を立春の日に切り替える"],"reset":"B を A にそろえる","same":"A と B の条件をそろえると、十二宮の地支も主星も一致します。一つの条件を変えてみましょう。","total":"変化した宮","branch":"地支の変化","star":"主星の変化","empty":"主星なし","extra":"日替わり","inspect":"宮を選ぶと、中央で A と B の地支と主星を比べられます。","basis":"同名の宮で地支か主星が異なれば一宮と数えます。四化は別です。","privacy":"計算済みの例です。選択内容は送信・保存しません。オンライン版は GitHub Pages で配信しています。","localeTag":"ja","fiction":"架空の例","four":"宮","replay":"ページ上部から同名の例を選んでください","save":"カードを保存","copyText":"例の名前をコピー","copied":"例の名前をコピーしました。","manual":"例の名前を選択してコピーしてください。","restore":"比較に戻すとコピーやカードの保存ができます。","scope":"固定例のみです。カードは個人学習用です。再配布はご遠慮ください。","onWeb":"リンクをコピー","onlineHint":"リンクをコピーしました。同じ例を再現できます。","onlineManual":"上のリンクを選択してコピーしてください。","male":"架空の男性","female":"架空の女性","newYear":["旧暦の元日","立春の日"],"marks":"四化の変化","kinds":["禄","権","科","忌"],"progress":"発見","won":"正解！命宮と福徳宮は地支が同じで、双方に主星がありません。","found":"変化なし","miss":"変化あり","hint":"別の宮も確認","again":"もう一度","markHint":"行を選ぶと A と B の宮が表示されます。","markNote":"四化の対象の星の変化を数えます。","reveal":"答え","cardHint":"命宮と福徳宮は変わらず、いずれも主星がありません。","quiz":["丑の刻の始まりは？","まだ辰の刻なのは？","変わらないのは？","30 秒で二宮探し · 時間制限なし","B の化忌の星は？"],"third":["主星の配置","命宮の地支"],"right":"正解","wrong":"A と B を見比べてもう一度","next":"次へ","shown":"答えを表示中 · 未達成","finish":"全問クリア","starsLink":"GitHub で Star を付けて保存","restart":"もう一度遊ぶ","check":"数え方と検証","fact":"同じ名前の宮で地支か主星が異なれば一宮と数えます。四化は対象の星が変わった数を別に集計します。UTC+8 と各例の日・年の境界に基づき、宮 60 組、主星 140 か所、四化 40 件を照合しました。架空の五例で、全流派や個人の将来を示すものではありません。","solar":"真太陽時の概算、盤面は秒を省略","origin":"元の例を開く","startOver":"再読み込みで記録をリセットします。","quick":"クリア","copyResult":"挑戦リンクをコピー"}};
+const cardCSS = "*{box-sizing:border-box}\n:root{color-scheme:light;--paper:#fffcf6;--navy:#143342;--wine:#713548;--gold:#f6d699;--ink:#362c2d;--sub:#6f5b5b;--serif:'Songti SC','Noto Serif CJK SC',Georgia,serif}\nbody{margin:0;padding:22px;background:#efeae3;color:var(--ink);font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}\nmain{margin:auto;max-width:555px;border-radius:20px;overflow:hidden;box-shadow:0 8px 30px #4b273212;background:var(--paper)}\nheader,section{color:white;background:var(--navy)}\nheader{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;color:var(--gold);font-size:14px;padding:18px 25px 9px}\nheader b{font:600 19px var(--serif)}\nsection{padding:8px 25px 22px;background:radial-gradient(circle at 93% 0%,transparent 0 58px,#edd4a640 59px,transparent 60px 71px,#edd4a620 72px,transparent 73px 90px,#edd4a624 91px,transparent 92px),linear-gradient(#143342,#1c4451)}\nh1,p{margin:0}\nh1{font:600 clamp(22px,5vw,28px)/1.3 var(--serif);letter-spacing:.02em}\n.date{font-size:14px;color:#d7e5e6;margin-top:6px}\n.lines{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}\n.lines div{border-top:1px solid #93a9a9;padding-top:9px}\n.lines span{display:block;color:var(--gold);font:14px/1.45 system-ui,sans-serif;white-space:pre-wrap}\n.lines strong{font:600 clamp(17px,4vw,23px)/1.4 var(--serif)}\narticle{padding:20px 25px 12px}\n.summary{color:var(--wine);font-size:14px;line-height:1.45;margin-bottom:10px}\n.summary b{font:600 23px/1 var(--serif)}\ntable{width:100%;border-collapse:collapse;margin:16px 0 21px;font-size:15px;text-align:left}\nth,td{padding:8px 3px;border-bottom:1px solid #e1d8cd;overflow-wrap:anywhere}\nth{color:var(--wine);font-weight:600}\nthead th{font-size:13px;background:#f3e9de}\naside{padding:12px 14px;border-left:3px solid #ac8357;background:#f8f1e8;color:var(--sub);font-size:13px}\ncode{display:block;font:600 14px/1.5 system-ui,sans-serif;color:var(--wine);overflow-wrap:anywhere;user-select:all;margin-top:4px}\nfooter{color:var(--sub);font-size:12px;padding:0 25px 18px}\n@media(max-width:530px){body{padding:6px}header,section,article,footer{padding-left:15px;padding-right:15px}table{font-size:13px}thead th,code{font-size:12px}header b{font-size:17px}.lines{gap:8px}}\n@media print{@page{margin:10mm}body{padding:0;color:black;background:white}main{box-shadow:none;border:1px solid #aaa;break-inside:avoid}section,header,.date,.lines span{background:white;color:#172e35}header{border-bottom:1px solid #bbb}th,td{padding:6px 3px}}\ntable+table{margin-top:12px} @media print{body{font-size:14px} article,section{padding-top:12px;padding-bottom:10px} h1{font-size:22px} th,td{padding:4px 3px;font-size:13px} aside{margin:12px 0}}\naside a{color:inherit;text-underline-offset:3px}";
+const cardPolicy = "default-src 'none'; script-src 'none'; style-src 'sha256-nYYAeEB1Kx2c9cs9CpTn55g/l63BUY1t94EeoOiuyaI='; img-src 'none'; connect-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 
+const official='https://stoneuncle9.github.io/ziwei-compare-demo/';
+const keys=['minute','longitude','midnight','two-stay','four-stars'];
+function markScore(record,aligned=false){
+  const n=record.marks.filter(([,a,,b])=>!aligned&&a!==b).length;
+  return n+'/'+record.marks.length;
+}
 function cardLanguage(lang){
   if(typeof lang!=='string'||!Object.hasOwn(wording,lang))throw Error('Unsupported card language');
   return wording[lang];
@@ -325,7 +418,7 @@ function cardHTML(code,lang){
     const name=t.houses?t.houses[n]:h;
     return '<tr><th scope="row">'+quote(name)+'</th><td>'+a+' · '+quote(sa||t.empty)+'</td><td>'+b+' · '+quote(sb||t.empty)+'</td></tr>';
   }).join('');
-  const markerTable=r.marks?'<table><thead><tr><th>'+quote(t.marks)+' 4/4</th><th>A</th><th>B</th></tr></thead><tbody>'+
+  const markerTable=r.marks?'<table><thead><tr><th>'+quote(t.marks)+' '+markScore(r)+'</th><th>A</th><th>B</th></tr></thead><tbody>'+
     r.marks.map(([,s,h,u,v],j)=>'<tr><th scope="row">'+quote(t.kinds[j])+'</th><td>'+quote(s+' · '+h)+'</td><td>'+quote(u+' · '+v)+'</td></tr>').join('')+'</tbody></table>':'';
   const style=cardTag('style',cardCSS);
   return `<!doctype html>
@@ -340,7 +433,7 @@ ${style}
 </head>
 <body>
 <main>
- <header><div><b>${quote(t.brand)}</b>　1.4</div><small>${quote(t.fiction)}　0${idx+1} / 05</small></header>
+ <header><div><b>${quote(t.brand)}</b>　1.5</div><small>${quote(t.fiction)}　0${idx+1} / 05</small></header>
  <section>
   <h1>${quote(t.questions[idx])}</h1>
   <p class="date">${quote(r.context)} · ${quote(idx>=3?t.male:t.female)}</p>
@@ -351,7 +444,7 @@ ${style}
   <p>${quote(idx===3?t.cardHint:t.explain[idx])}</p>
   <table><thead><tr><th>${quote(t.four)}</th><th>A</th><th>B</th></tr></thead><tbody>${compare}</tbody></table>
   ${markerTable}
-  <aside><span>${quote(t.replay)}</span><code>${quote(t.names[idx])}</code></aside>
+  <aside><a rel="noreferrer" href="${official}#${lang}-${keys[idx]}">${quote(t.origin)}</a><code>${quote(t.names[idx])}</code></aside>
  </article>
  <footer>${quote(t.notice)}</footer>
 </main>
@@ -363,7 +456,7 @@ function downloadCard(code,lang){
   const file=new Blob([content],{type:'text/html;charset=utf-8'});
   const link=document.createElement('a');
   link.href=URL.createObjectURL(file);
-  link.download='ziwei-1.4-'+['minute','longitude','midnight','two-stay','four-stars'][records.findIndex(r=>r.code===code)]+'-'+lang+'.html';
+  link.download='ziwei-1.5-'+keys[records.findIndex(r=>r.code===code)]+'-'+lang+'.html';
   document.body.append(link);
   try{link.click()}
   finally{link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000)}
@@ -374,9 +467,7 @@ function downloadCard(code,lang){
   const print=(id,value)=>{$(id).textContent=value};
   const buttons=Array.from(document.querySelectorAll('nav button'));
   let i=0,match=false,chosen=0,revision=0;
-  const official='https://stoneuncle9.github.io/ziwei-compare-demo/';
   const online=location.origin+location.pathname===official||location.origin+location.pathname===official+'index.html';
-  const keys=['minute','longitude','midnight','two-stay','four-stars'];
   function shareValue(){
     const lang=$('lang').value;
     return online?official+'#'+lang+'-'+keys[i]:languages[lang].names[i];
@@ -385,7 +476,7 @@ function downloadCard(code,lang){
     const found=/^#(zh|tw|en|ja)-(minute|longitude|midnight|two-stay|four-stars)$/.exec(location.hash);
     if(found){$('lang').value=found[1];i=keys.indexOf(found[2])}
     else{i=0}
-    match=false;resetExtra();paint();
+    enter();
   }
   function rememberCase(){
     if(online){
@@ -393,13 +484,84 @@ function downloadCard(code,lang){
     }
   }
   const found=new Set();
-  let focus=-1,answer='';
+  const completed=new Set();
+  let shown=false,wrong=false,started=0,seconds=0;
+  function enter(){
+    wrong=false;match=false;
+    if(i===3){
+      if(!started)started=performance.now();
+    }else resetExtra();
+    paint();
+  }
+  function advance(index){
+    i=index;enter();rememberCase();
+    flash($('center'),'flash');
+  }
+  function challenge(t,sample){
+    const passed=completed.has(i),all=completed.size===examples.length;
+    const score=completed.size+'/'+examples.length;
+    print('level',t.quick+'  '+score);
+    print('task',t.quiz[i]);
+    print('verdict',passed?t.right+'  ·  '+score:wrong?t.wrong:'');
+    $('verdict').hidden=!passed&&!wrong;
+    $('quiz').hidden=match;
+    $('picks').hidden=i===3||passed;
+    $('next').hidden=!passed||all;
+    $('finish').hidden=!all||match;
+    print('next',t.next+' →');
+    print('done',t.finish+'  ·  '+score);
+    $('recap').replaceChildren();
+    if(all){
+      const answers=[examples[0].labels[1][0],examples[1].labels[0][0],examples[2].rows[0][1],seconds+' s',examples[4].marks[3][3]];
+      examples.forEach((r,n)=>{
+        const item=document.createElement('li');
+        for(const [tag,label] of [['span',t.names[n]],['b',answers[n]],['small',r.rows.filter(row=>!isSame(row)).length+'/12 · '+t.total]]){
+          const text=document.createElement(tag);
+          text.textContent=label;item.append(text);
+        }
+        $('recap').append(item);
+      });
+    }
+    print('favorite',t.starsLink);
+    print('restart',t.restart);
+    print('check',t.check);
+    print('fact',t.fact+' '+t.startOver);
+    if(i===3){
+      print('task',passed?t.names[i]+' · '+seconds+' s':shown?t.shown:t.quiz[i]);
+      return;
+    }
+    const options=[['00:59','01:00'],['A','B'],t.third,null,['太阳','太阴']][i];
+    for(const [n,b] of Array.from($('picks').children).entries()){
+      b.textContent=options[n];
+      b.setAttribute('aria-label',t.quiz[i]+' '+options[n]);
+    }
+  }
+  Array.from($('picks').children).forEach((b,n)=>b.addEventListener('click',()=>{
+    if(match||i===3||completed.has(i))return;
+    wrong=n!==[1,0,1,null,0][i];
+    if(!wrong)completed.add(i);
+    paint();
+    if(!wrong)$(completed.size===examples.length?'favorite':'next').focus();
+  }));
+  $('next').addEventListener('click',()=>{
+    for(let n=1;n<=examples.length;n++){
+      const index=(i+n)%examples.length;
+      if(!completed.has(index)){advance(index);buttons[i].focus();$('guide').scrollIntoView({block:'start'});return}
+    }
+  });
+  $('restart').addEventListener('click',()=>{
+    completed.clear();found.clear();shown=false;started=seconds=0;answer='';
+    lastPalace=1;advance(0);buttons[0].focus();$('guide').scrollIntoView({block:'start'});
+  });
+
+  let focus=-1,answer='',lastPalace=1;
   const houseLabel=(t,index)=>t.houses?t.houses[index]:examples[i].rows[index][0];
   function resetExtra(){
-    found.clear();answer='';focus=i===4?0:-1;
+    focus=i===4?0:-1;
     chosen=i===3?1:i===4?examples[i].rows.findIndex(r=>r[0]===examples[i].marks[0][2]):0;
   }
-  function isSame(row){return row[1]===row[3]&&row[2]===row[4]}
+  const starSet=s=>s.split(' ').sort().join(' ');
+  function isSame(row){return row[1]===row[3]&&starSet(row[2])===starSet(row[4])}
   function flash(target,css){
     target.classList.remove(css);
     void target.offsetWidth;
@@ -407,14 +569,15 @@ function downloadCard(code,lang){
   }
   function refreshSpecial(t,sample){
     const playing=i===3&&!match;
+    if(i===3)chosen=lastPalace;
     $('mission').hidden=!playing;
     $('markPanel').hidden=i!==4;
     print('progress',t.progress+'  '+found.size+'/2');
-    print('answer',found.size===2?t.again:t.reveal);
-    print('feedback',playing?(found.size===2?t.won:answer?houseLabel(t,chosen)+' · '+t[answer]+' · '+t.hint:''):'');
+    print('answer',shown||found.size===2?t.again:t.reveal);
+    print('feedback',playing?(shown?t.cardHint:found.size===2?t.won:answer?houseLabel(t,chosen)+' · '+t[answer]+' · '+t.hint:''):'');
     if(i!==4)return;
     print('markHeading',t.marks);
-    print('markCount',match?'0/4':'4/4');
+    print('markCount',markScore(sample,match));
     print('markWhy',t.markNote+' '+t.markHint);
     sample.marks.forEach(([,a,h,b,g],k)=>{
       const button=$('markRows').children[k];
@@ -426,7 +589,7 @@ function downloadCard(code,lang){
     });
   }
   function pin(name,n){
-    if(i===3&&!match&&found.has(n))return '✓';
+    if(i===3&&!match&&(found.has(n)||shown&&isSame(examples[i].rows[n])))return '✓';
     if(i!==4||focus<0)return '';
     const m=examples[i].marks[focus];
     if(match)return m[2]===name?'AB':'';
@@ -434,12 +597,13 @@ function downloadCard(code,lang){
   }
   $('answer').addEventListener('click',()=>{
     if(i!==3||match)return;
-    if(found.size===2)resetExtra();
-    else{
-      examples[i].rows.forEach((r,n)=>{if(isSame(r))found.add(n)});
-      chosen=0;
+    if(shown||found.size===2){
+      shown=false;found.clear();answer='';completed.delete(i);
+      started=performance.now();seconds=0;chosen=1;
+    }else{
+      shown=true;chosen=0;
     }
-    paint();
+    lastPalace=chosen;paint();
     flash($('center'),'flash');
   });
   for(let k=0;k<4;k++){
@@ -460,10 +624,13 @@ function downloadCard(code,lang){
     node.className='palace';
     node.addEventListener('click',()=>{
       chosen=examples[i].rows.findIndex(row=>row[1]===branch);
-      focus=-1;
-      if(i===3&&!match){
+      focus=-1;if(i===3){lastPalace=chosen;answer=''}
+      if(i===3&&!match&&!shown&&found.size<2){
         answer=isSame(examples[i].rows[chosen])?'found':'miss';
-        if(answer==='found'){found.add(chosen);flash(node,'found')}
+        if(answer==='found'){found.add(chosen);flash(node,'found');
+          if(found.size===2){
+            completed.add(i);seconds=Math.ceil((performance.now()-started)/1000);
+          }}
       }
       paint();flash($('center'),'flash');
     });
@@ -474,22 +641,28 @@ function downloadCard(code,lang){
     const lang=$('lang').value;
     const t=languages[lang],sample=examples[i];
     document.documentElement.lang={zh:'zh-Hans',tw:'zh-Hant',en:'en',ja:'ja'}[lang];
-    document.title=t.brand+' · 1.4 · '+t.names[i];
+    document.title=t.brand+' · 1.5 · '+t.names[i];
     $('lang').setAttribute('aria-label',t.locale);
     $('guide').setAttribute('aria-label',t.guide);
     for(const key of ['brand','notice','basis','privacy','inspect'])print(key,t[key]);
     print('intro',t.about);
+    const mode=i===3?'find':i===4?'marks':'quiz';
+    document.querySelector('main').dataset.mode=mode;
+    $('quiz').dataset.mode=mode;
+    challenge(t,sample);
     revision++;
     $('share').hidden=match;
     print('code',match?'':shareValue());
     print('instructions',match?t.restore:online?t.names[i]:t.replay);
-    print('copy',online?t.onWeb:t.copyText);
+    print('copy',online?i===3?t.copyResult:t.onWeb:t.copyText);
     print('save',t.save);
     print('result',match?'':t.scope);
     print('question',t.questions[i]);
     print('context',sample.context+' · '+(i>=3?t.male:t.female));
     buttons.forEach((button,j)=>{
       button.setAttribute('aria-pressed',String(j===i));
+      button.dataset.done=completed.has(j)?'yes':'no';
+      button.setAttribute('aria-label',t.names[j]+(completed.has(j)?' · '+t.right:''));
       button.dataset.n='0'+(j+1);button.textContent=t.names[j];
     });
     $('pair').classList.toggle('reverse',i>=2);
@@ -499,10 +672,12 @@ function downloadCard(code,lang){
       print(name+'Value',i===0?first:second);
     }
     print('toggle',match?t.try[i]:t.reset);
-    print('why',match?t.same:t.explain[i]);
-    print('total',(match?0:sample.count)+'/12');
-    print('stars',match?0:sample.stars);
-    print('branches',match?0:sample.branches);
+    print('why',match?t.same:t.explain[i]+(i===1?' '+t.solar+' · A 08:39:20 / B 10:54:44':''));
+    if(i===4)print('basis',t.markNote+' '+t.markHint);
+    const differences=f=>match?0:sample.rows.filter(f).length;
+    print('total',differences(row=>!isSame(row))+'/'+sample.rows.length);
+    print('stars',differences(row=>starSet(row[2])!==starSet(row[4])));
+    print('branches',differences(row=>row[1]!==row[3]));
     for(const key of ['total','star','branch'])print(key+'Label',t[key]);
     refreshSpecial(t,sample);
     palaces.forEach((node,j)=>{
@@ -550,9 +725,9 @@ function downloadCard(code,lang){
   });
   $('lang').addEventListener('change',()=>{rememberCase();paint()});
   buttons.forEach((button,index)=>button.addEventListener('click',()=>{
-    i=index;match=false;resetExtra();rememberCase();paint();flash($('center'),'flash');
+    advance(index);
   }));
-  $('toggle').addEventListener('click',()=>{match=!match;resetExtra();paint();flash($('center'),'flash')});
+  $('toggle').addEventListener('click',()=>{match=!match;paint();flash($('center'),'flash')});
   window.addEventListener('hashchange',openCase);
   openCase();
 })(records,wording);
